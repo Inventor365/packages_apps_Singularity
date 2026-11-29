@@ -169,7 +169,7 @@ public class Spoofing extends SettingsPreferenceFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        for (String key : new String[] { "spoof_trickystore_enabled", "spoof_pif_enabled" }) {
+        for (String key : new String[] { "spoof_trickystore_enabled", "spoof_pif_enabled", "spoof_apphide_enabled" }) {
             SystemSettingPrimarySwitchPreference preference = findPreference(key);
             if (preference != null) {
                 preference.loadValue();

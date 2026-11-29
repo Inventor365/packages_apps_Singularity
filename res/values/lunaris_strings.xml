@@ -3275,4 +3275,26 @@
     <string name="play_store_detach_no_apps">No apps found</string>
     <string name="play_store_detach_footer">Selected apps are hidden from Google Play Store so they will not appear in updates or auto-update. Reopen Play Store if it is already running for changes to take effect.</string>
     <string name="play_store_detach_save_failed">Could not save app selection</string>
+    <!-- Hide Applist (HMA-OSS) -->
+    <string name="app_hide_title">Hide Applist (HMA-OSS)</string>
+    <string name="app_hide_summary">HMA-OSS is built into the ROM to hide apps, settings, installer and isolation per app</string>
+    <string name="app_hide_tab_overview">Overview</string>
+    <string name="app_hide_tab_apps">Apps</string>
+    <string name="app_hide_tab_templates">Templates</string>
+    <string name="app_hide_tab_presets">Presets</string>
+    <string name="app_hide_tab_stats">Stats</string>
+    <string name="app_hide_load_meow">Load Built-in Meow v10.1 Preset</string>
+    <string name="app_hide_import_json">Import HMA-OSS JSON</string>
+    <string name="app_hide_export_json">Export HMA-OSS JSON</string>
+    <string name="app_hide_reset_config">Reset Configuration</string>
+    <string name="app_hide_reload_presets">Rescan App Presets</string>
+    <string name="app_hide_config_saved">Hide Applist (HMA-OSS) config saved</string>
+    <string name="app_hide_config_save_failed">Failed to save config</string>
+    <string name="app_hide_import_success">Imported HMA-OSS config</string>
+    <string name="app_hide_import_failed">Invalid HMA-OSS config JSON</string>
+    <string name="app_hide_export_success">Exported HMA-OSS config</string>
+    <string name="app_hide_export_failed">Failed to export config</string>
+    <string name="app_hide_meow_loaded">Loaded Meow v10.1 preset</string>
+    <string name="app_hide_presets_reloading">Rescanning installed APKs…</string>
+    <string name="app_hide_stats_cleared">Filter statistics cleared</string>
 </resources>
