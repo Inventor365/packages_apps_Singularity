@@ -203,12 +203,14 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         markAutoFetchDone()
         scope.launch {
             try {
-                val profiles = withContext(Dispatchers.IO) {
-                    PixelDeviceRepository.getProfiles(requireContext(), true)
-                }
-                val defaultCodename = PixelDeviceRepository.getDefaultPifCodename(profiles)
                 val matched = withContext(Dispatchers.IO) {
-                    PixelDeviceRepository.getProfileByCodename(requireContext(), defaultCodename, false)
+                    PixelDeviceRepository.fetchProfileForDevice(
+                        requireContext(), PixelDeviceRepository.PIF_DEFAULT_CODENAME, null
+                    ) ?: run {
+                        val profiles = PixelDeviceRepository.getProfiles(requireContext(), true)
+                        val defaultCodename = PixelDeviceRepository.getDefaultPifCodename(profiles)
+                        PixelDeviceRepository.getProfileByCodename(requireContext(), defaultCodename, false)
+                    }
                 } ?: return@launch
 
                 if (!PixelDeviceRepository.isValidFingerprint(matched.fingerprint)) return@launch
@@ -418,34 +420,34 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
 
         scope.launch {
             try {
-                val profiles = withContext(Dispatchers.IO) {
-                    PixelDeviceRepository.getProfiles(requireContext(), true)
+                val devices = withContext(Dispatchers.IO) {
+                    PixelDeviceRepository.fetchAvailableDevices()
                 }
 
-                if (profiles.isEmpty()) {
+                if (devices.isEmpty()) {
                     toast(getString(R.string.pif_failed, getString(R.string.pif_no_devices_found)))
                     return@launch
                 }
 
                 val currentDevice = android.os.SystemProperties.get(MATCH_DEVICE_PROP, "")
-                val sortedProfiles = profiles.sortedWith(
-                    compareByDescending<PixelDeviceRepository.PixelProfile> {
+                val sortedDevices = devices.sortedWith(
+                    compareByDescending<PixelDeviceRepository.DeviceEntry> {
                         it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME
                     }.thenByDescending {
-                        it.device == currentDevice
+                        it.codename == currentDevice
                     }.thenBy {
                         PixelDeviceRepository.PICKER_ORDER.indexOf(it.codename)
                             .let { idx -> if (idx < 0) Int.MAX_VALUE else idx }
                     }
                 )
-                val modelNames = sortedProfiles.map {
+                val modelNames = sortedDevices.map {
                     if (it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME) {
                         "${it.model} — ${getString(R.string.pif_recommended_suffix)}"
                     } else {
                         it.model
                     }
                 }.toTypedArray()
-                val preselectedIndex = sortedProfiles
+                val preselectedIndex = sortedDevices
                     .indexOfFirst { it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME }
                     .let { if (it < 0) 0 else it }
 
@@ -453,7 +455,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                     .setTitle(R.string.pif_select_device)
                     .setSingleChoiceItems(modelNames, preselectedIndex) { dialog, which ->
                         dialog.dismiss()
-                        saveProfileAsPif(sortedProfiles[which])
+                        fetchAndSaveDevice(sortedDevices[which])
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
@@ -466,7 +468,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         }
     }
 
-    private fun saveProfileAsPif(profile: PixelDeviceRepository.PixelProfile) {
+    private fun fetchAndSaveDevice(device: PixelDeviceRepository.DeviceEntry) {
         val fetchPref = findPreference<Preference>("pif_fetch_beta")
         fetchPref?.summary = getString(R.string.pif_generating)
         fetchPref?.isEnabled = false
@@ -474,7 +476,12 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         scope.launch {
             try {
                 if (!isPifEnabled) return@launch
-                if (!PixelDeviceRepository.isValidFingerprint(profile.fingerprint)) {
+                val profile = withContext(Dispatchers.IO) {
+                    PixelDeviceRepository.fetchProfileForDevice(
+                        requireContext(), device.codename, device.model
+                    )
+                }
+                if (profile == null || !PixelDeviceRepository.isValidFingerprint(profile.fingerprint)) {
                     toast(getString(R.string.pif_failed, getString(R.string.pif_invalid_fingerprint)))
                     return@launch
                 }
