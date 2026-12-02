@@ -29,6 +29,21 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
+import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +62,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -347,27 +361,17 @@ private fun AppHideSettingsScreen(
             .nestedScroll(rememberNestedScrollInteropConnection()),
     ) {
         // Tab selector pills
-        LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            val tabs = listOf(
+        HmaPillTabs(
+            tabs = listOf(
                 AppHideTab.OVERVIEW to context.getString(R.string.app_hide_tab_overview),
                 AppHideTab.APPS to "${context.getString(R.string.app_hide_tab_apps)} (${config.scope.size})",
                 AppHideTab.TEMPLATES to "${context.getString(R.string.app_hide_tab_templates)} (${config.templates.size + config.settingsTemplates.size})",
                 AppHideTab.PRESETS to context.getString(R.string.app_hide_tab_presets),
                 AppHideTab.STATS to "${context.getString(R.string.app_hide_tab_stats)} ($statsTotal)",
-            )
-            items(tabs) { (tab, label) ->
-                FilterChip(
-                    selected = activeTab == tab,
-                    onClick = { activeTab = tab },
-                    label = { Text(label) },
-                )
-            }
-        }
+            ),
+            selected = activeTab,
+            onSelect = { activeTab = it },
+        )
 
         when (activeTab) {
             AppHideTab.OVERVIEW -> OverviewTab(
@@ -541,187 +545,261 @@ private fun OverviewTab(
             .fillMaxSize()
             .nestedScroll(rememberNestedScrollInteropConnection()),
         contentPadding = PaddingValues(
-            start = 16.dp,
-            top = 12.dp,
-            end = 16.dp,
+            start = HmaDimens.ScreenPadding,
+            top = 8.dp,
+            end = HmaDimens.ScreenPadding,
             bottom = navBarBottom + 32.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(HmaDimens.GroupGap),
     ) {
-        // Master & status card
+        // Hero: master switch and what is protected
         item {
-            Card(
-                shape = RoundedCornerShape(20.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                ),
+            val heroBg by animateColorAsState(
+                if (masterEnabled) MaterialTheme.colorScheme.primaryContainer
+                else MaterialTheme.colorScheme.surfaceBright,
+                animationSpec = tween(300),
+                label = "hmaHeroBg",
+            )
+            val heroFg = if (masterEnabled) MaterialTheme.colorScheme.onPrimaryContainer
+            else MaterialTheme.colorScheme.onSurface
+            HmaCard(
+                containerColor = heroBg,
+                contentColor = heroFg,
+                contentPadding = PaddingValues(start = 20.dp, top = 22.dp, end = 20.dp, bottom = 18.dp),
             ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Rounded.Shield,
-                            contentDescription = null,
-                            tint = if (masterEnabled) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(28.dp),
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    HmaIconBadge(
+                        icon = Icons.Rounded.Shield,
+                        size = 56.dp,
+                        containerColor = if (masterEnabled) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.surfaceContainerHighest,
+                        iconColor = if (masterEnabled) MaterialTheme.colorScheme.onPrimary
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.width(16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            stringResource(R.string.app_hide_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.SemiBold,
                         )
-                        Spacer(Modifier.width(12.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                stringResource(R.string.app_hide_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Text(
-                                "Built into ROM · Scoped: ${config.scope.size} · " +
-                                    "Templates: ${config.templates.size} · Blocked: ${status.totalFilterCount}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        CheckCloseSwitch(checked = masterEnabled, onCheckedChange = onToggleMaster)
+                        Text(
+                            if (masterEnabled) "Active · built into the ROM" else "Paused · apps see everything",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = heroFg.copy(alpha = 0.8f),
+                        )
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Text(
-                        "Schema v${status.configVersion} · AppDataIsoProp=${status.appDataIsolationProp} · " +
-                            "VoldIsoProp=${status.voldAppDataIsolationProp} · FUSE=${status.fuseEnabled}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontFamily = FontFamily.Monospace,
+                    CheckCloseSwitch(checked = masterEnabled, onCheckedChange = onToggleMaster)
+                }
+                Spacer(Modifier.height(18.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val tileBg = if (masterEnabled) MaterialTheme.colorScheme.surfaceBright.copy(alpha = 0.55f)
+                    else MaterialTheme.colorScheme.surfaceContainerHigh
+                    HmaStatTile(
+                        value = config.scope.size.toString(),
+                        label = "Scoped apps",
+                        containerColor = tileBg,
+                        contentColor = heroFg,
+                        modifier = Modifier.weight(1f),
+                    )
+                    HmaStatTile(
+                        value = config.templates.size.toString(),
+                        label = "Templates",
+                        containerColor = tileBg,
+                        contentColor = heroFg,
+                        modifier = Modifier.weight(1f),
+                    )
+                    HmaStatTile(
+                        value = status.totalFilterCount.toString(),
+                        label = "Blocked",
+                        containerColor = tileBg,
+                        contentColor = heroFg,
+                        modifier = Modifier.weight(1f),
                     )
                 }
-            }
-        }
-
-        // Preset & JSON actions
-        item {
-            Card(shape = RoundedCornerShape(20.dp)) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        "Presets & Backup (HMA-OSS v95 JSON)",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    FilledTonalButton(
-                        onClick = { showMeowConfirm = true },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.app_hide_load_meow))
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = onImportJson,
-                            modifier = Modifier.weight(1f),
-                        ) { Text(stringResource(R.string.app_hide_import_json)) }
-                        OutlinedButton(
-                            onClick = onExportJson,
-                            modifier = Modifier.weight(1f),
-                        ) { Text(stringResource(R.string.app_hide_export_json)) }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = onReloadPresets,
-                            modifier = Modifier.weight(1f),
-                        ) { Text(stringResource(R.string.app_hide_reload_presets)) }
-                        OutlinedButton(
-                            onClick = { showResetConfirm = true },
-                            modifier = Modifier.weight(1f),
-                        ) { Text(stringResource(R.string.app_hide_reset_config)) }
-                    }
-                }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "Schema v${status.configVersion} · AppDataIsoProp=${status.appDataIsolationProp} · " +
+                        "VoldIsoProp=${status.voldAppDataIsolationProp} · FUSE=${status.fuseEnabled}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = heroFg.copy(alpha = 0.7f),
+                    fontFamily = FontFamily.Monospace,
+                )
             }
         }
 
         // Default config for new installs
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onEditDefaultConfig() }
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
+            Spacer(Modifier.height(HmaDimens.SectionGap))
+            HmaSectionHeader("New installs")
+        }
+        item {
+            HmaGroupRow(index = 0, count = 1, onClick = onEditDefaultConfig) {
+                HmaIconBadge(Icons.Rounded.AutoAwesome)
+                Spacer(Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "Default config for new apps",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        if (config.defaultConfig != null) {
+                            "Active · ${config.defaultConfig.applyTemplates.size} templates, " +
+                                "${config.defaultConfig.applyPresets.size} presets"
+                        } else {
+                            "Off · tap to hide apps from new installs automatically"
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Icon(
+                    Icons.Rounded.Edit,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
+        // Preset & JSON actions
+        item {
+            Spacer(Modifier.height(HmaDimens.SectionGap))
+            HmaSectionHeader("Presets & backup (HMA-OSS v95 JSON)")
+        }
+        item {
+            HmaCard(shape = hmaGroupShape(0, 2)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    HmaIconBadge(
+                        Icons.Rounded.Layers,
+                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        iconColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                    )
+                    Spacer(Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
+                        Text("Meow v10.1 preset", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Default Config for New Apps",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            if (config.defaultConfig != null) {
-                                "Active (${config.defaultConfig.applyTemplates.size} templates, " +
-                                    "${config.defaultConfig.applyPresets.size} presets) — tap to edit"
-                            } else {
-                                "Disabled — tap to configure auto-hiding for new installs"
-                            },
-                            style = MaterialTheme.typography.bodySmall,
+                            "Banking and detector rules, templates and a new-app policy",
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Icon(Icons.Rounded.Edit, contentDescription = null)
+                }
+                Spacer(Modifier.height(14.dp))
+                Button(
+                    onClick = { showMeowConfirm = true },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.app_hide_load_meow))
+                }
+            }
+        }
+        item {
+            HmaCard(shape = hmaGroupShape(1, 2), contentPadding = PaddingValues(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilledTonalButton(
+                        onClick = onImportJson,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Rounded.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.app_hide_import_json))
+                    }
+                    FilledTonalButton(
+                        onClick = onExportJson,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Rounded.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.app_hide_export_json))
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        onClick = onReloadPresets,
+                        modifier = Modifier.weight(1f),
+                    ) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.app_hide_reload_presets))
+                    }
+                    OutlinedButton(
+                        onClick = { showResetConfirm = true },
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error,
+                        ),
+                    ) {
+                        Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.app_hide_reset_config))
+                    }
                 }
             }
         }
 
         // Global isolation & protection switches
         item {
-            Card(shape = RoundedCornerShape(20.dp)) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        "Global Isolation & Launch Options",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    SwitchRow(
-                        title = "Force mount app data (SDK < 30)",
-                        summary = "Enforces /data/data bind-mount isolation for scoped legacy-SDK apps",
-                        checked = config.forceMountData,
-                        onCheckedChange = { onUpdateConfig(config.copy(forceMountData = it)) },
-                    )
-                    SwitchRow(
-                        title = "Disable activity launch protection",
-                        summary = "Global default for blocking hidden component launches & broadcasts (invertible per app)",
-                        checked = config.disableActivityLaunchProtection,
-                        onCheckedChange = {
-                            onUpdateConfig(config.copy(disableActivityLaunchProtection = it))
-                        },
-                    )
-                    SwitchRow(
-                        title = "Propless App Data Isolation",
-                        summary = "Force app data isolation in ProcessList without setting persist.zygote.app_data_isolation",
-                        checked = config.altAppDataIsolation,
-                        onCheckedChange = { onUpdateConfig(config.copy(altAppDataIsolation = it)) },
-                    )
-                    SwitchRow(
-                        title = "Propless Vold Storage Isolation",
-                        summary = "Force FUSE Android/data isolation without setting persist.sys.vold_app_data_isolation_enabled",
-                        checked = config.altVoldAppDataIsolation,
-                        onCheckedChange = { onUpdateConfig(config.copy(altVoldAppDataIsolation = it)) },
-                    )
-                    SwitchRow(
-                        title = "Skip system apps for Vold isolation",
-                        summary = "Prevents bootloops by excluding system apps from propless Vold remounts",
-                        checked = config.skipSystemAppDataIsolation,
-                        onCheckedChange = {
-                            onUpdateConfig(config.copy(skipSystemAppDataIsolation = it))
-                        },
-                    )
+            Spacer(Modifier.height(HmaDimens.SectionGap))
+            HmaSectionHeader("Isolation & launch protection")
+        }
+        val globalSwitches = listOf(
+            Triple(
+                "Force mount app data (SDK < 30)",
+                "Enforces /data/data bind-mount isolation for scoped legacy-SDK apps",
+                config.forceMountData,
+            ) to { v: Boolean -> onUpdateConfig(config.copy(forceMountData = v)) },
+            Triple(
+                "Disable activity launch protection",
+                "Global default for blocking hidden component launches & broadcasts (invertible per app)",
+                config.disableActivityLaunchProtection,
+            ) to { v: Boolean -> onUpdateConfig(config.copy(disableActivityLaunchProtection = v)) },
+            Triple(
+                "Propless App Data Isolation",
+                "Force app data isolation in ProcessList without setting persist.zygote.app_data_isolation",
+                config.altAppDataIsolation,
+            ) to { v: Boolean -> onUpdateConfig(config.copy(altAppDataIsolation = v)) },
+            Triple(
+                "Propless Vold Storage Isolation",
+                "Force FUSE Android/data isolation without setting persist.sys.vold_app_data_isolation_enabled",
+                config.altVoldAppDataIsolation,
+            ) to { v: Boolean -> onUpdateConfig(config.copy(altVoldAppDataIsolation = v)) },
+            Triple(
+                "Skip system apps for Vold isolation",
+                "Prevents bootloops by excluding system apps from propless Vold remounts",
+                config.skipSystemAppDataIsolation,
+            ) to { v: Boolean -> onUpdateConfig(config.copy(skipSystemAppDataIsolation = v)) },
+        )
+        globalSwitches.forEachIndexed { i, (meta, onChange) ->
+            item(key = "global_$i") {
+                HmaGroupRow(
+                    index = i,
+                    count = globalSwitches.size,
+                    onClick = { onChange(!meta.third) },
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(meta.first, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            meta.second,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.width(16.dp))
+                    CheckCloseSwitch(checked = meta.third, onCheckedChange = onChange)
                 }
             }
+        }
+
+        item {
+            Spacer(Modifier.height(HmaDimens.SectionGap))
+            HmaCredit()
         }
     }
 }
@@ -775,11 +853,16 @@ private fun ScopedAppsTab(
             onValueChange = { query = it },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 4.dp),
+                .padding(horizontal = HmaDimens.ScreenPadding, vertical = 4.dp),
             placeholder = { Text("Search apps or package names") },
             leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
             singleLine = true,
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(28.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
+                unfocusedBorderColor = Color.Transparent,
+            ),
         )
         Row(
             modifier = Modifier
@@ -791,11 +874,13 @@ private fun ScopedAppsTab(
                 selected = configuredOnly,
                 onClick = { configuredOnly = !configuredOnly },
                 label = { Text("Configured (${config.scope.size})") },
+                shape = CircleShape,
             )
             FilterChip(
                 selected = showSystem,
                 onClick = { showSystem = !showSystem },
                 label = { Text("System apps") },
+                shape = CircleShape,
             )
         }
 
@@ -810,9 +895,9 @@ private fun ScopedAppsTab(
                 end = 16.dp,
                 bottom = navBarBottom + 32.dp,
             ),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(HmaDimens.GroupGap),
         ) {
-            items(displayList, key = { it.packageName }) { app ->
+            itemsIndexed(displayList, key = { _, entry -> entry.packageName }) { index, app ->
                 val appCfg = config.scope[app.packageName]
                 val isUnrestricted = appCfg == null && config.unrestrictedCallers.contains(app.packageName)
                 val hiddenSources = remember(app.packageName, config.templates, config.ignoredPackagesForPresets, presetPackages.size) {
@@ -822,19 +907,19 @@ private fun ScopedAppsTab(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onSelectApp(app.packageName) },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = hmaGroupShape(index, displayList.size),
                     colors = CardDefaults.cardColors(
                         containerColor = when {
-                            appCfg != null -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
-                            isUnrestricted -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.45f)
-                            else -> MaterialTheme.colorScheme.surfaceContainerLow
+                            appCfg != null -> MaterialTheme.colorScheme.secondaryContainer
+                            isUnrestricted -> MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.7f)
+                            else -> MaterialTheme.colorScheme.surfaceBright
                         }
                     ),
                 ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(12.dp),
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         AppIconOrPlaceholder(app.packageName, app.icon, APP_ICON_SIZE_CARD)
@@ -981,14 +1066,21 @@ private fun AppPolicyEditorScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+                .padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) {
+            FilledTonalIconButton(onClick = onBack) {
                 Icon(Icons.Rounded.ArrowBack, contentDescription = "Back")
             }
+            Spacer(Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(
+                    title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
@@ -1000,7 +1092,9 @@ private fun AppPolicyEditorScreen(
             if (onForceStop != null) {
                 TextButton(onClick = onForceStop) { Text("Stop") }
             }
-            FilledTonalButton(onClick = { onSave(enabled, unrestricted, cfg) }) {
+            Button(onClick = { onSave(enabled, unrestricted, cfg) }) {
+                Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
                 Text("Save")
             }
         }
@@ -1021,9 +1115,9 @@ private fun AppPolicyEditorScreen(
             if (!isDefaultMode && hiddenFromOthersSources.isNotEmpty()) {
                 item {
                     Card(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = HmaCardShape,
                         colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.55f),
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
                         ),
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
@@ -1045,7 +1139,7 @@ private fun AppPolicyEditorScreen(
             }
 
             item {
-                Card(shape = RoundedCornerShape(16.dp)) {
+                HmaCard(contentPadding = PaddingValues(4.dp)) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         SwitchRow(
                             title = if (isDefaultMode) "Enable default config for new apps" else "Enable HMA for this app",
@@ -1076,9 +1170,9 @@ private fun AppPolicyEditorScreen(
             if (enabled) {
                 // Mode & templates
                 item {
-                    Card(shape = RoundedCornerShape(16.dp)) {
+                    HmaCard(contentPadding = PaddingValues(4.dp)) {
                         Column(modifier = Modifier.padding(16.dp)) {
-                            Text("Package Visibility Mode", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("Package Visibility Mode", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.height(6.dp))
                             SwitchRow(
                                 title = "Whitelist mode",
@@ -1144,9 +1238,9 @@ private fun AppPolicyEditorScreen(
 
                 // Dynamic App Presets
                 item {
-                    Card(shape = RoundedCornerShape(16.dp)) {
+                    HmaCard(contentPadding = PaddingValues(4.dp)) {
                         Column(modifier = Modifier.padding(16.dp)) {
-                            Text("Dynamic App Presets", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("Dynamic App Presets", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                             AppHideClient.APP_PRESETS.forEach { preset ->
                                 val selected = cfg.applyPresets.contains(preset.id)
                                 CheckRow(
@@ -1166,9 +1260,9 @@ private fun AppPolicyEditorScreen(
 
                 // Settings Spoofing (Presets + Templates + Extra)
                 item {
-                    Card(shape = RoundedCornerShape(16.dp)) {
+                    HmaCard(contentPadding = PaddingValues(4.dp)) {
                         Column(modifier = Modifier.padding(16.dp)) {
-                            Text("Settings Spoofing", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("Settings Spoofing", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                             AppHideClient.SETTINGS_PRESETS.forEach { preset ->
                                 val selected = cfg.applySettingsPresets.contains(preset.id)
                                 CheckRow(
@@ -1239,9 +1333,9 @@ private fun AppPolicyEditorScreen(
 
                 // Installer, Launch & Isolation
                 item {
-                    Card(shape = RoundedCornerShape(16.dp)) {
+                    HmaCard(contentPadding = PaddingValues(4.dp)) {
                         Column(modifier = Modifier.padding(16.dp)) {
-                            Text("Installer, Launch & Isolation", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("Installer, Launch & Isolation", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                             SwitchRow(
                                 title = "Spoof installation source",
                                 summary = "Reports com.android.vending + Play Store signature for user apps",
@@ -1280,9 +1374,9 @@ private fun AppPolicyEditorScreen(
 
                 // Restricted Zygote GIDs
                 item {
-                    Card(shape = RoundedCornerShape(16.dp)) {
+                    HmaCard(contentPadding = PaddingValues(4.dp)) {
                         Column(modifier = Modifier.padding(16.dp)) {
-                            Text("Restricted Zygote Permissions (GIDs)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("Restricted Zygote Permissions (GIDs)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                             AppHideClient.RESTRICTED_GIDS.forEach { gidMeta ->
                                 val selected = cfg.restrictedZygotePermissions.contains(gidMeta.gid)
                                 CheckRow(
@@ -1441,8 +1535,9 @@ private fun TemplatesTab(
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "App Templates (${config.templates.size})",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 FilledTonalButton(onClick = { showNewAppTemplate = true }) {
@@ -1457,7 +1552,8 @@ private fun TemplatesTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { editingAppTemplateName = name },
-                shape = RoundedCornerShape(16.dp),
+                shape = HmaCardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             ) {
                 Row(
                     modifier = Modifier
@@ -1489,8 +1585,9 @@ private fun TemplatesTab(
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "Settings Templates (${config.settingsTemplates.size})",
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
                 FilledTonalButton(onClick = { showNewSettingsTemplate = true }) {
@@ -1505,7 +1602,8 @@ private fun TemplatesTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { editingSettingsTemplateName = name },
-                shape = RoundedCornerShape(16.dp),
+                shape = HmaCardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             ) {
                 Row(
                     modifier = Modifier
@@ -1573,7 +1671,7 @@ private fun PresetsTab(
             end = 16.dp,
             bottom = navBarBottom + 32.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
             Row(
@@ -1604,13 +1702,15 @@ private fun PresetsTab(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { expandedPreset = if (expanded) null else preset.id },
-                shape = RoundedCornerShape(16.dp),
+                shape = HmaCardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
                         "${preset.label} (${pkgs.size})",
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
                         preset.description,
@@ -1636,12 +1736,17 @@ private fun PresetsTab(
             Spacer(Modifier.height(4.dp))
             Text(
                 "Built-in Settings Presets",
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
             )
         }
         items(AppHideClient.SETTINGS_PRESETS, key = { "sp:${it.id}" }) { preset ->
-            Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+            Card(
+                shape = HmaCardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(preset.label, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                     Text(
@@ -1676,10 +1781,14 @@ private fun StatsTab(
             end = 16.dp,
             bottom = navBarBottom + 32.dp,
         ),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
-            Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+            Card(
+                shape = HmaCardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -1689,8 +1798,9 @@ private fun StatsTab(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             "Total Filtered Queries: $totalCount",
-                            style = MaterialTheme.typography.titleSmall,
+                            style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
                         )
                         Text(
                             "${entries.size} active caller packages recorded",
@@ -1725,7 +1835,11 @@ private fun StatsTab(
         } else {
             items(entries, key = { it.packageName }) { stat ->
                 val app = labelMap[stat.packageName]
-                Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                Card(
+                shape = HmaCardShape,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1770,11 +1884,11 @@ private fun SwitchRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onCheckedChange(!checked) }
-            .padding(vertical = 6.dp),
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+            Text(title, style = MaterialTheme.typography.bodyLarge)
             if (!summary.isNullOrEmpty()) {
                 Text(
                     summary,
