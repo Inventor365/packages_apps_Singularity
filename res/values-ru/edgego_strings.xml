@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+ * SPDX-FileCopyrightText: Lunaris AOSP
+ * SPDX-License-Identifier: Apache-2.0
+ */
+-->
+<resources>
+    <string name="edgego_action">Действие</string>
+    <string name="edgego_action_unavailable">Это действие недоступно на текущем экране.</string>
+    <string name="edgego_actions">Действия</string>
+    <string name="edgego_add_drawing">Добавить нарисованный жест</string>
+    <string name="edgego_add_group">Добавить группу</string>
+    <string name="edgego_add_item">Добавить элемент</string>
+    <string name="edgego_add_macro">Добавить макрос</string>
+    <string name="edgego_add_note">Добавить заметку</string>
+    <string name="edgego_add_pause_rule">Добавить правило паузы для приложения</string>
+    <string name="edgego_add_step">Добавить шаг</string>
+    <string name="edgego_animation_damping_title">Затухание пружины</string>
+    <string name="edgego_animation_stiffness_title">Упругость пружины</string>
+    <string name="edgego_app_launcher_columns_title">Столбцы приложений</string>
+    <string name="edgego_app_launcher_opacity_title">Непрозрачность лаунчера</string>
+    <string name="edgego_app_launcher_show_only_pinned_title">Показывать только закреплённые</string>
+    <string name="edgego_app_launcher_show_pinned_title">Показывать закреплённые приложения и ярлыки</string>
+    <string name="edgego_app_shortcut">Ярлык приложения</string>
+    <string name="edgego_apply">Применить</string>
+    <string name="edgego_audio_mute_target_title">Отключение звука</string>
+    <string name="edgego_auto_hide_delay_title">Задержка скрытия индикатора в покое</string>
+    <string name="edgego_auto_hide_enabled_title">Скрывать индикаторы в покое</string>
+    <string name="edgego_backup_error">Не удалось прочитать или записать резервную копию.</string>
+    <string name="edgego_blackout_hint">Нажмите, чтобы выйти из режима затемнения экрана</string>
+    <string name="edgego_both">Портретная и альбомная</string>
+    <string name="edgego_bottom">Нижний край</string>
+    <string name="edgego_brightness_slider_color_rgb_title">Цвет ползунка яркости</string>
+    <string name="edgego_brightness_slider_style_title">Стиль ползунка яркости</string>
+    <string name="edgego_brightness_slider_use_accent_color_title">Акцентный ползунок яркости</string>
+    <string name="edgego_brightness_step_title">Шаг яркости</string>
+    <string name="edgego_cancel_hold_on_return_to_start_title">Возврат к краю для отмены</string>
+    <string name="edgego_choice_120_title">120 минут</string>
+    <string name="edgego_choice_15_title">15 минут</string>
+    <string name="edgego_choice_30_title">30 минут</string>
+    <string name="edgego_choice_60_title">60 минут</string>
+    <string name="edgego_choice_actions_title">Действия</string>
+    <string name="edgego_choice_all_title">Вся громкость</string>
+    <string name="edgego_choice_auto_scroll_title">Автопрокрутка</string>
+    <string name="edgego_choice_balanced_title">Сбалансированный</string>
+    <string name="edgego_choice_both_title">Портретная и альбомная</string>
+    <string name="edgego_choice_brightness_title">Яркость</string>
+    <string name="edgego_choice_bubble_title">Пузырёк</string>
+    <string name="edgego_choice_classic_title">Классический веер</string>
+    <string name="edgego_choice_clear_bounds_title">Чёткие границы</string>
+    <string name="edgego_choice_custom_title">Пользовательское действие</string>
+    <string name="edgego_choice_dark_title">Тёмная</string>
+    <string name="edgego_choice_dismiss_title">Закрыть курсор</string>
+    <string name="edgego_choice_double_tap_title">Двойное нажатие на курсоре</string>
+    <string name="edgego_choice_double_title">Двойной</string>
+    <string name="edgego_choice_edge_rail_title">Направляющая края</string>
+    <string name="edgego_choice_edge_title">Следовать за краем</string>
+    <string name="edgego_choice_glass_title">Стеклянная дуга</string>
+    <string name="edgego_choice_hold_drag_title">Удержание и перетаскивание</string>
+    <string name="edgego_choice_horizontal_title">Горизонтальная</string>
+    <string name="edgego_choice_landscape_title">Только альбомная</string>
+    <string name="edgego_choice_left_to_right_title">Левый край</string>
+    <string name="edgego_choice_light_title">Светлая</string>
+    <string name="edgego_choice_long_click_title">Долгое нажатие на курсоре</string>
+    <string name="edgego_choice_media_title">Медиа</string>
+    <string name="edgego_choice_minimal_title">Тонкая линия</string>
+    <string name="edgego_choice_none_title">Нет</string>
+    <string name="edgego_choice_notifications_title">Уведомления</string>
+    <string name="edgego_choice_pill_title">Капсула</string>
+    <string name="edgego_choice_portrait_title">Только портретная</string>
+    <string name="edgego_choice_record_swipe_title">Запись и повтор свайпа</string>
+    <string name="edgego_choice_right_to_left_title">Правый край</string>
+    <string name="edgego_choice_ringtone_title">Звонок</string>
+    <string name="edgego_choice_single_title">Одиночный</string>
+    <string name="edgego_choice_slide_title">Удержание и скольжение</string>
+    <string name="edgego_choice_soft_fade_title">Мягкое затухание</string>
+    <string name="edgego_choice_strong_title">Сильная</string>
+    <string name="edgego_choice_system_pill_title">Системная капсула</string>
+    <string name="edgego_choice_system_title">Как в системе</string>
+    <string name="edgego_choice_tap_title">Оставлять открытым для нажатия</string>
+    <string name="edgego_choice_touch_pad_slide_title">Двойное нажатие и перетаскивание</string>
+    <string name="edgego_choice_vertical_title">Вертикальная</string>
+    <string name="edgego_choice_volume_title">Громкость</string>
+    <string name="edgego_choice_wave_title">Волна</string>
+    <string name="edgego_choose_action">Выбрать действие</string>
+    <string name="edgego_choose_app">Выбрать приложение</string>
+    <string name="edgego_clear_history">Очистить историю буфера обмена</string>
+    <string name="edgego_clipboard">Буфер обмена</string>
+    <string name="edgego_close">Закрыть</string>
+    <string name="edgego_color_error">Введите цвет, например #FF6750A4.</string>
+    <string name="edgego_continuous_gesture_overlay_background_color_rgb_title">Фон элемента управления</string>
+    <string name="edgego_continuous_gesture_overlay_foreground_color_rgb_title">Текст элемента управления</string>
+    <string name="edgego_continuous_gesture_overlay_use_accent_color_title">Акцентные элементы управления</string>
+    <string name="edgego_copy">Копировать</string>
+    <string name="edgego_copy_actions">Копировать действия в другую зону</string>
+    <string name="edgego_cursor_double_action">Действие при двойном нажатии на курсор</string>
+    <string name="edgego_cursor_hold_action">Действие при удержании курсора</string>
+    <string name="edgego_cursor_top_action">Действие у верхнего края курсора</string>
+    <string name="edgego_custom_pull_angle_slot_count_title">Число секторов вытягивания</string>
+    <string name="edgego_custom_pull_angles_enabled_title">Пользовательские секторы вытягивания</string>
+    <string name="edgego_custom_pull_lower_limit_title">Нижний предел вытягивания</string>
+    <string name="edgego_custom_pull_upper_limit_title">Верхний предел вытягивания</string>
+    <string name="edgego_customize">Настройка</string>
+    <string name="edgego_delete">Удалить</string>
+    <string name="edgego_direction_hysteresis_deg_title">Стабильность направления</string>
+    <string name="edgego_disable_in_fullscreen_title">Пауза в полноэкранных приложениях</string>
+    <string name="edgego_disable_in_gaming_mode_title">Пауза в GameSpace</string>
+    <string name="edgego_disable_on_home_screen_title">Пауза на лаунчере</string>
+    <string name="edgego_disable_on_lock_screen_title">Пауза на экране блокировки</string>
+    <string name="edgego_disable_with_touch_exploration_title">Пауза при навигации касанием</string>
+    <string name="edgego_dismiss">Отклонить</string>
+    <string name="edgego_draw_hint">Нарисуйте жест. Нажмите, чтобы закрыть.</string>
+    <string name="edgego_draw_no_match">Подходящий жест не найден</string>
+    <string name="edgego_drawing">Нарисованный жест</string>
+    <string name="edgego_drawing_confidence_title">Точность совпадения рисунка</string>
+    <string name="edgego_drawing_orientation_sensitive_title">Учитывать направление рисунка</string>
+    <string name="edgego_drawing_pad_timeout_title">Тайм-аут панели рисования</string>
+    <string name="edgego_drawings">Нарисованные жесты</string>
+    <string name="edgego_edge_action_sync_direction_title">Копировать действия с</string>
+    <string name="edgego_edge_actions_synced_title">Синхронизировать левый и правый края</string>
+    <string name="edgego_edge_bottom_navigation_replacement_enabled_title">Три нижние зоны ярлыков</string>
+    <string name="edgego_edge_indicator_style_title">Стиль индикатора</string>
+    <string name="edgego_edge_top_vertical_offset_dp_title">Смещение верхнего края</string>
+    <string name="edgego_enable">Использовать жесты EdgeGo</string>
+    <string name="edgego_enable_first">Включите жесты EdgeGo перед записью или запуском макроса.</string>
+    <string name="edgego_enable_summary">Управляйте телефоном с помощью настраиваемых жестов от краёв экрана.</string>
+    <string name="edgego_entry_summary">Жесты краёв, инструменты для одной руки и ярлыки</string>
+    <string name="edgego_export">Экспортировать резервную копию</string>
+    <string name="edgego_exported">Резервная копия сохранена.</string>
+    <string name="edgego_extended_threshold_dp_title">Дистанция расширенного свайпа</string>
+    <string name="edgego_extra_dim_intensity_percent_title">Интенсивность экстра-затемнения</string>
+    <string name="edgego_extra_dim_schedule_start_enabled_title">Расписание включения экстра-затемнения</string>
+    <string name="edgego_extra_dim_schedule_start_minute_of_day_title">Начало экстра-затемнения</string>
+    <string name="edgego_extra_dim_schedule_stop_enabled_title">Расписание выключения экстра-затемнения</string>
+    <string name="edgego_extra_dim_schedule_stop_minute_of_day_title">Окончание экстра-затемнения</string>
+    <string name="edgego_extra_dim_warmth_percent_title">Оттенок тепла экстра-затемнения</string>
+    <string name="edgego_faster">Быстрее</string>
+    <string name="edgego_floating_panel_blur_title">Размытие за панелями</string>
+    <string name="edgego_floating_panel_corner_radius_title">Радиус скругления панелей</string>
+    <string name="edgego_floating_panel_pass_through_outside_taps_title">Пропускать касания снаружи</string>
+    <string name="edgego_floating_panel_remember_position_title">Запоминать позиции панелей</string>
+    <string name="edgego_floating_panel_scale_title">Размер панелей</string>
+    <string name="edgego_floating_panel_timeout_title">Тайм-аут бездействия панелей</string>
+    <string name="edgego_game_guard_summary">Приостанавливать жесты, панели и макросы во время работы GameSpace или игровой сессии. Автоматически возобновлять по завершении.</string>
+    <string name="edgego_gesture_cooldown_ms_title">Защита от случайных повторов</string>
+    <string name="edgego_gesture_custom_pull_1_and_hold_title">Сектор вытягивания 1 и удержание</string>
+    <string name="edgego_gesture_custom_pull_1_extended_title">Сектор вытягивания 1 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_1_title">Сектор вытягивания 1</string>
+    <string name="edgego_gesture_custom_pull_2_and_hold_title">Сектор вытягивания 2 и удержание</string>
+    <string name="edgego_gesture_custom_pull_2_extended_title">Сектор вытягивания 2 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_2_title">Сектор вытягивания 2</string>
+    <string name="edgego_gesture_custom_pull_3_and_hold_title">Сектор вытягивания 3 и удержание</string>
+    <string name="edgego_gesture_custom_pull_3_extended_title">Сектор вытягивания 3 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_3_title">Сектор вытягивания 3</string>
+    <string name="edgego_gesture_custom_pull_4_and_hold_title">Сектор вытягивания 4 и удержание</string>
+    <string name="edgego_gesture_custom_pull_4_extended_title">Сектор вытягивания 4 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_4_title">Сектор вытягивания 4</string>
+    <string name="edgego_gesture_custom_pull_5_and_hold_title">Сектор вытягивания 5 и удержание</string>
+    <string name="edgego_gesture_custom_pull_5_extended_title">Сектор вытягивания 5 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_5_title">Сектор вытягивания 5</string>
+    <string name="edgego_gesture_custom_pull_6_and_hold_title">Сектор вытягивания 6 и удержание</string>
+    <string name="edgego_gesture_custom_pull_6_extended_title">Сектор вытягивания 6 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_6_title">Сектор вытягивания 6</string>
+    <string name="edgego_gesture_custom_pull_7_and_hold_title">Сектор вытягивания 7 и удержание</string>
+    <string name="edgego_gesture_custom_pull_7_extended_title">Сектор вытягивания 7 · расширенный</string>
+    <string name="edgego_gesture_custom_pull_7_title">Сектор вытягивания 7</string>
+    <string name="edgego_gesture_double_tap_title">Двойное нажатие</string>
+    <string name="edgego_gesture_long_press_title">Долгое нажатие</string>
+    <string name="edgego_gesture_pull_diagonal_down_and_hold_title">Вытягивание по диагонали вниз и удержание</string>
+    <string name="edgego_gesture_pull_diagonal_down_extended_title">Вытягивание по диагонали вниз · расширенное</string>
+    <string name="edgego_gesture_pull_diagonal_down_title">Вытягивание по диагонали вниз</string>
+    <string name="edgego_gesture_pull_diagonal_up_and_hold_title">Вытягивание по диагонали вверх и удержание</string>
+    <string name="edgego_gesture_pull_diagonal_up_extended_title">Вытягивание по диагонали вверх · расширенное</string>
+    <string name="edgego_gesture_pull_diagonal_up_title">Вытягивание по диагонали вверх</string>
+    <string name="edgego_gesture_pull_inward_and_hold_title">Вытягивание внутрь и удержание</string>
+    <string name="edgego_gesture_pull_inward_extended_title">Вытягивание внутрь · расширенное</string>
+    <string name="edgego_gesture_pull_inward_title">Вытягивание внутрь</string>
+    <string name="edgego_gesture_slide_left_and_hold_title">Сдвиг влево и удержание</string>
+    <string name="edgego_gesture_slide_left_extended_title">Сдвиг влево · расширенный</string>
+    <string name="edgego_gesture_slide_left_title">Сдвиг влево</string>
+    <string name="edgego_gesture_slide_right_and_hold_title">Сдвиг вправо и удержание</string>
+    <string name="edgego_gesture_slide_right_extended_title">Сдвиг вправо · расширенный</string>
+    <string name="edgego_gesture_slide_right_title">Сдвиг вправо</string>
+    <string name="edgego_gesture_swipe_down_and_hold_title">Свайп вниз и удержание</string>
+    <string name="edgego_gesture_swipe_down_extended_title">Свайп вниз · расширенный</string>
+    <string name="edgego_gesture_swipe_down_title">Свайп вниз</string>
+    <string name="edgego_gesture_swipe_up_and_hold_title">Свайп вверх и удержание</string>
+    <string name="edgego_gesture_swipe_up_extended_title">Свайп вверх · расширенный</string>
+    <string name="edgego_gesture_swipe_up_title">Свайп вверх</string>
+    <string name="edgego_gesture_tap_title">Нажатие</string>
+    <string name="edgego_gesture_timeout_ms_title">Лимит времени жеста</string>
+    <string name="edgego_gesture_triple_tap_title">Тройное нажатие</string>
+    <string name="edgego_gestures">Действия жестов</string>
+    <string name="edgego_global_size">Общий размер зон краёв</string>
+    <string name="edgego_group_items">Сгруппировать элементы</string>
+    <string name="edgego_haptic_feedback_pattern_title">Шаблон вибрации</string>
+    <string name="edgego_haptic_feedback_strength_title">Сила вибрации</string>
+    <string name="edgego_haptic_feedback_title">Вибрация при жестах</string>
+    <string name="edgego_haptic_test">Проверить вибрацию</string>
+    <string name="edgego_help">Руководство по жестам</string>
+    <string name="edgego_help_body">Начните движение внутри активной зоны. Проведите внутрь экрана, по диагонали или вдоль края, затем отпустите для выполнения действия. Удерживайте палец после свайпа для действия по удержанию. Более длинный свайп активирует расширенное действие. Вернитесь к исходному краю для отмены. Одиночные нажатия срабатывают с небольшой задержкой, если назначены двойное или тройное нажатия. Нарисованные жесты начинаются внутри зоны и выполняются одним непрерывным росчерком. Нижние ярлыки располагаются над областью системной навигации. Защита GameSpace включена по умолчанию. Ползунки следуют за пальцем; круговое меню поддерживает выбор как скольжением, так и нажатием. Ярлыки на экране блокировки используют стандартную разблокировку системы.</string>
+    <string name="edgego_help_summary">Интерактивные иллюстрации жестов и пояснения для каждой функции</string>
+    <string name="edgego_hide_indicators_in_fullscreen_title">Скрывать индикаторы в полноэкранном режиме</string>
+    <string name="edgego_hold_action">Действие при удержании</string>
+    <string name="edgego_hold_actions_on_release_title">Выполнять действия удержания при отпускании</string>
+    <string name="edgego_hold_settle_ms_title">Пауза перед удержанием после свайпа</string>
+    <string name="edgego_hold_timeout_ms_title">Задержка удержания</string>
+    <string name="edgego_home_edges">Края на паузе на домашнем экране</string>
+    <string name="edgego_icon_pack">Набор значков</string>
+    <string name="edgego_import">Импортировать резервную копию</string>
+    <string name="edgego_imported">Резервная копия импортирована.</string>
+    <string name="edgego_include_package_in_picker_search_title">Поиск по именам пакетов</string>
+    <string name="edgego_item_count">Элементов: %1$d</string>
+    <string name="edgego_items">Приложения, ярлыки и действия</string>
+    <string name="edgego_keep_edges_over_keyboard_title">Удерживать боковые края над клавиатурой</string>
+    <string name="edgego_landscape">Только альбомная</string>
+    <string name="edgego_landscape_length">Длина в альбомной ориентации</string>
+    <string name="edgego_launch_app">Запустить приложение</string>
+    <string name="edgego_launcher_pins">Закреплённые приложения и ярлыки</string>
+    <string name="edgego_left">Левый край</string>
+    <string name="edgego_length">Длина</string>
+    <string name="edgego_lock_edges">Края на паузе на экране блокировки</string>
+    <string name="edgego_macro">Макрос</string>
+    <string name="edgego_macro_progress">%1$d / %2$d %3$s</string>
+    <string name="edgego_material_you_accent_enabled_title">Использовать системный акцент</string>
+    <string name="edgego_material_you_surface_tint_enabled_title">Тонировать поверхности панелей</string>
+    <string name="edgego_material_you_sync_sliders_title">Синхронизировать цвета ползунков</string>
+    <string name="edgego_media_controller_opacity_title">Непрозрачность панели медиа</string>
+    <string name="edgego_media_controller_show_progress_title">Прогресс медиа</string>
+    <string name="edgego_media_controller_theme_title">Тема медиа</string>
+    <string name="edgego_media_scrub_overlay_background_color_rgb_title">Фон перемотки медиа</string>
+    <string name="edgego_media_scrub_overlay_foreground_color_rgb_title">Текст перемотки медиа</string>
+    <string name="edgego_media_scrub_overlay_use_accent_color_title">Акцентная перемотка медиа</string>
+    <string name="edgego_media_scrub_sensitivity_title">Чувствительность перемотки</string>
+    <string name="edgego_module">Модуль управления</string>
+    <string name="edgego_move_down">Переместить позже</string>
+    <string name="edgego_move_up">Переместить раньше</string>
+    <string name="edgego_multi_tap_interval_ms_title">Интервал множественных нажатий</string>
+    <string name="edgego_name">Название</string>
+    <string name="edgego_next">Далее</string>
+    <string name="edgego_no_items">Сначала добавьте элементы в настройках EdgeGo.</string>
+    <string name="edgego_no_media">Нет активного медиа</string>
+    <string name="edgego_no_notifications">Нет уведомлений</string>
+    <string name="edgego_no_presets">Сначала сохраните пресет в настройках EdgeGo.</string>
+    <string name="edgego_notch_apps_action_color_rgb_title">Значки приложений у выреза</string>
+    <string name="edgego_notch_apps_opacity_title">Непрозрачность приложений у выреза</string>
+    <string name="edgego_notch_apps_panel_color_rgb_title">Поверхность приложений у выреза</string>
+    <string name="edgego_notch_apps_sync_quick_access_items_title">Синхронизировать приложения у выреза с круговым меню</string>
+    <string name="edgego_notch_set_one">Приложения у выреза · набор 1</string>
+    <string name="edgego_notch_set_two">Приложения у выреза · набор 2</string>
+    <string name="edgego_notch_timer_opacity_title">Непрозрачность таймера у выреза</string>
+    <string name="edgego_notch_timer_theme_mode_title">Тема таймера у выреза</string>
+    <string name="edgego_notes">Заметки</string>
+    <string name="edgego_notification_carousel_opacity_title">Непрозрачность панели уведомлений</string>
+    <string name="edgego_notification_carousel_snooze_minutes_title">Длительность откладывания</string>
+    <string name="edgego_notification_carousel_theme_title">Тема уведомлений</string>
+    <string name="edgego_notification_hidden">Содержимое уведомления скрыто</string>
+    <string name="edgego_orientation">Ориентация</string>
+    <string name="edgego_overlay_color_bottom_rgb_title">Цвет нижнего края</string>
+    <string name="edgego_overlay_color_left_rgb_title">Цвет левого края</string>
+    <string name="edgego_overlay_color_right_rgb_title">Цвет правого края</string>
+    <string name="edgego_overlay_color_top_rgb_title">Цвет верхнего края</string>
+    <string name="edgego_overlay_opacity_title">Непрозрачность индикатора</string>
+    <string name="edgego_page_scroll_auto_speed_level_title">Скорость автопрокрутки</string>
+    <string name="edgego_page_scroll_overlay_background_color_rgb_title">Фон управления прокруткой</string>
+    <string name="edgego_page_scroll_overlay_foreground_color_rgb_title">Текст управления прокруткой</string>
+    <string name="edgego_page_scroll_overlay_use_accent_color_title">Акцентные элементы прокрутки</string>
+    <string name="edgego_page_scroll_variant_title">Поведение прокрутки страницы</string>
+    <string name="edgego_pause_edges">Выбрать края на паузе</string>
+    <string name="edgego_pause_resume">Пауза / продолжить</string>
+    <string name="edgego_paused">На паузе</string>
+    <string name="edgego_paused_gamespace">На паузе в GameSpace</string>
+    <string name="edgego_picker_empty">Нет доступных элементов.</string>
+    <string name="edgego_picker_no_results">Совпадений нет. Попробуйте другой запрос.</string>
+    <string name="edgego_pie_drawer">Элементы списка приложений Pie</string>
+    <string name="edgego_pie_set_one">Круговое меню · набор 1</string>
+    <string name="edgego_pie_set_two">Круговое меню · набор 2</string>
+    <string name="edgego_play_pause">Воспроизведение / пауза</string>
+    <string name="edgego_portrait">Только портретная</string>
+    <string name="edgego_position">Положение</string>
+    <string name="edgego_preset_picker_opacity_title">Непрозрачность выбора пресетов</string>
+    <string name="edgego_preset_picker_radius_title">Радиус выбора пресетов</string>
+    <string name="edgego_preset_picker_show_name_title">Показывать названия пресетов</string>
+    <string name="edgego_preview_hint">Перетаскивайте внутри области предпросмотра для перемещения зоны</string>
+    <string name="edgego_previous">Назад</string>
+    <string name="edgego_pull_animation_arrow_color_rgb_title">Цвет значка действия</string>
+    <string name="edgego_pull_animation_bubble_arrow_opacity_title">Непрозрачность пузырька</string>
+    <string name="edgego_pull_animation_bubble_color_rgb_title">Цвет пузырька</string>
+    <string name="edgego_pull_animation_enabled_title">Анимация жестов</string>
+    <string name="edgego_pull_animation_show_action_icon_title">Показывать значки действий</string>
+    <string name="edgego_pull_animation_show_launch_app_icon_title">Показывать значки приложений</string>
+    <string name="edgego_pull_animation_style_title">Стиль анимации</string>
+    <string name="edgego_pull_animation_sync_arrow_with_accent_title">Акцентный значок действия</string>
+    <string name="edgego_pull_animation_wave_color_rgb_title">Цвет волны</string>
+    <string name="edgego_pull_animation_wave_opacity_title">Непрозрачность волны</string>
+    <string name="edgego_quick_access_arc_color_rgb_title">Цвет поверхности кругового меню</string>
+    <string name="edgego_quick_access_group_delay_title">Задержка открытия группы</string>
+    <string name="edgego_quick_access_hold_timeout_title">Задержка удержания элемента кругового меню</string>
+    <string name="edgego_quick_access_icon_size_title">Размер значков кругового меню</string>
+    <string name="edgego_quick_access_keep_open_on_action_title">Оставлять круговое меню открытым после действий</string>
+    <string name="edgego_quick_access_opacity_title">Непрозрачность кругового меню</string>
+    <string name="edgego_quick_access_open_mode_title">Поведение при открытии кругового меню</string>
+    <string name="edgego_quick_access_radius_title">Радиус вытягивания кругового меню</string>
+    <string name="edgego_quick_access_show_arc_background_title">Показывать фон дуги</string>
+    <string name="edgego_quick_access_show_guide_line_title">Показывать направляющую дуги</string>
+    <string name="edgego_quick_access_show_icon_background_title">Показывать фон значков</string>
+    <string name="edgego_quick_access_style_title">Стиль кругового меню</string>
+    <string name="edgego_quick_tools_icon_color_rgb_title">Значки быстрых инструментов</string>
+    <string name="edgego_quick_tools_panel_color_rgb_title">Поверхность быстрых инструментов</string>
+    <string name="edgego_quick_tools_panel_opacity_title">Непрозрачность быстрых инструментов</string>
+    <string name="edgego_quick_tools_selected_button_color_rgb_title">Цвет выбранного инструмента</string>
+    <string name="edgego_quick_tools_show_media_progress_title">Прогресс медиа в быстрых инструментах</string>
+    <string name="edgego_quick_tools_slider_color_rgb_title">Ползунки быстрых инструментов</string>
+    <string name="edgego_record">Записать нажатия и свайпы</string>
+    <string name="edgego_redraw">Записать заново</string>
+    <string name="edgego_remote_cursor_base_color_rgb_title">Цвет курсора и панели</string>
+    <string name="edgego_remote_cursor_cursor_size_dp_title">Размер курсора</string>
+    <string name="edgego_remote_cursor_double_tap_action_title">Двойное нажатие на курсоре</string>
+    <string name="edgego_remote_cursor_hold_action_title">Долгое нажатие на курсоре</string>
+    <string name="edgego_remote_cursor_inactivity_timeout_title">Тайм-аут бездействия курсора</string>
+    <string name="edgego_remote_cursor_long_press_delay_ms_title">Задержка удержания курсора</string>
+    <string name="edgego_remote_cursor_opacity_title">Непрозрачность курсора и панели</string>
+    <string name="edgego_remote_cursor_outside_dismiss_title">Закрывать курсор при касании снаружи</string>
+    <string name="edgego_remote_cursor_outside_only_dismiss_title">Держать курсор открытым до закрытия</string>
+    <string name="edgego_remote_cursor_pad_size_dp_title">Размер панели под большой палец</string>
+    <string name="edgego_remote_cursor_speed_title">Скорость курсора</string>
+    <string name="edgego_remote_cursor_throw_dismiss_enabled_title">Смахнуть панель для закрытия</string>
+    <string name="edgego_remote_cursor_top_edge_shortcut_title">Ярлык у верхнего края курсора</string>
+    <string name="edgego_remote_cursor_triple_tap_reset_title">Тройное нажатие сбрасывает курсор</string>
+    <string name="edgego_remote_cursor_use_accent_color_title">Акцентный курсор</string>
+    <string name="edgego_rename">Переименовать</string>
+    <string name="edgego_reply">Ответить</string>
+    <string name="edgego_reset">Сбросить</string>
+    <string name="edgego_reset_positions">Сбросить позиции панелей</string>
+    <string name="edgego_respect_app_exclusion_title">Учитывать исключения жестов в приложениях</string>
+    <string name="edgego_reverse">Обратное направление</string>
+    <string name="edgego_right">Правый край</string>
+    <string name="edgego_run">Запустить макрос</string>
+    <string name="edgego_save">Сохранить</string>
+    <string name="edgego_save_failed">Не удалось сохранить настройку.</string>
+    <string name="edgego_save_preset">Сохранить текущий пресет</string>
+    <string name="edgego_scroll_speed">Скорость прокрутки: %1$d из 7</string>
+    <string name="edgego_search">Поиск</string>
+    <string name="edgego_search_apps">Поиск приложений</string>
+    <string name="edgego_section_animation_title">Анимация и вибрация</string>
+    <string name="edgego_section_appearance_title">Внешний вид краёв</string>
+    <string name="edgego_section_controls_title">Поведение и тайминги</string>
+    <string name="edgego_section_cursor_title">Удалённый курсор</string>
+    <string name="edgego_section_dim_title">Экстра-затемнение и расписание</string>
+    <string name="edgego_section_drawing_title">Панель рисования</string>
+    <string name="edgego_section_launcher_title">Меню приложений</string>
+    <string name="edgego_section_macros_title">Макросы</string>
+    <string name="edgego_section_media_title">Управление медиа</string>
+    <string name="edgego_section_notch_title">Инструменты у выреза</string>
+    <string name="edgego_section_notifications_title">Карусель уведомлений</string>
+    <string name="edgego_section_panels_title">Плавающие панели</string>
+    <string name="edgego_section_pauses_title">Правила паузы для приложений</string>
+    <string name="edgego_section_pie_title">Круговое меню</string>
+    <string name="edgego_section_presets_title">Пресеты и резервные копии</string>
+    <string name="edgego_section_scroll_title">Прокрутка страниц</string>
+    <string name="edgego_section_sectors_title">Секторы вытягивания</string>
+    <string name="edgego_section_side_panel_title">Боковая панель</string>
+    <string name="edgego_section_sliders_title">Громкость и яркость</string>
+    <string name="edgego_section_tools_title">Быстрые инструменты</string>
+    <string name="edgego_section_touch_pad_title">Сенсорная панель</string>
+    <string name="edgego_sector_haptics_title">Отклик при смене направления</string>
+    <string name="edgego_sector_hint">Перетаскивайте точки для настройки секторов вытягивания</string>
+    <string name="edgego_send">Отправить</string>
+    <string name="edgego_set_two">Набор 2</string>
+    <string name="edgego_share">Поделиться</string>
+    <string name="edgego_shortcut">Ярлык</string>
+    <string name="edgego_show_action_label_title">Показывать выбранное действие</string>
+    <string name="edgego_show_indicators_title">Показывать индикаторы краёв</string>
+    <string name="edgego_show_zone">Показывать этот индикатор</string>
+    <string name="edgego_side_items">Действия боковой панели</string>
+    <string name="edgego_side_panel_clipboard_history_title">История буфера обмена</string>
+    <string name="edgego_side_panel_clipboard_limit_title">Лимит истории буфера обмена</string>
+    <string name="edgego_side_panel_opacity_title">Непрозрачность боковой панели</string>
+    <string name="edgego_side_panel_show_recent_apps_title">Показывать недавние приложения</string>
+    <string name="edgego_side_panel_theme_title">Тема боковой панели</string>
+    <string name="edgego_slider_orientation_title">Направление ползунка</string>
+    <string name="edgego_slider_sensitivity_title">Чувствительность ползунка</string>
+    <string name="edgego_slower">Медленнее</string>
+    <string name="edgego_snooze">Отложить</string>
+    <string name="edgego_split_zones_enabled_title">Две зоны с каждой стороны</string>
+    <string name="edgego_start">Старт</string>
+    <string name="edgego_step_error">Введите корректные координаты и длительность.</string>
+    <string name="edgego_steps">Шаги макроса</string>
+    <string name="edgego_stop">Стоп</string>
+    <string name="edgego_swipe">Свайп</string>
+    <string name="edgego_swipe_hint">Нач. X, нач. Y, кон. X, кон. Y, длительность в мс</string>
+    <string name="edgego_swipe_threshold_dp_title">Дистанция свайпа</string>
+    <string name="edgego_system_icons">Системные значки</string>
+    <string name="edgego_tap">Нажатие</string>
+    <string name="edgego_tap_hint">X в процентах, Y в процентах, длительность в мс</string>
+    <string name="edgego_tap_slop_dp_title">Допуск смещения при нажатии</string>
+    <string name="edgego_tap_through_duration_ms_title">Длительность нажатия сквозь панель</string>
+    <string name="edgego_target_app">Целевое приложение</string>
+    <string name="edgego_text_tools">Инструменты текста</string>
+    <string name="edgego_thickness">Толщина</string>
+    <string name="edgego_timer">Таймер EdgeGo</string>
+    <string name="edgego_timer_finished">Таймер завершён</string>
+    <string name="edgego_timer_minutes">Минуты</string>
+    <string name="edgego_title">Жесты EdgeGo</string>
+    <string name="edgego_tools_items">Действия быстрых инструментов</string>
+    <string name="edgego_tools_order">Порядок разделов быстрых инструментов</string>
+    <string name="edgego_top">Верхний край</string>
+    <string name="edgego_touch_pad_cursor_color_rgb_title">Цвет курсора сенсорной панели</string>
+    <string name="edgego_touch_pad_cursor_sensitivity_title">Скорость сенсорной панели</string>
+    <string name="edgego_touch_pad_double_tap_timeout_ms_title">Интервал двойного нажатия сенсорной панели</string>
+    <string name="edgego_touch_pad_hold_delay_ms_title">Задержка удержания сенсорной панели</string>
+    <string name="edgego_touch_pad_hold_duration_ms_title">Длительность повтора удержания</string>
+    <string name="edgego_touch_pad_hold_enabled_title">Долгое нажатие на сенсорной панели</string>
+    <string name="edgego_touch_pad_opacity_title">Непрозрачность сенсорной панели</string>
+    <string name="edgego_touch_pad_pass_through_outside_taps_title">Пропускать касания снаружи сенсорной панели</string>
+    <string name="edgego_touch_pad_slide_duration_ms_title">Длительность повтора свайпа</string>
+    <string name="edgego_touch_priority_enabled_title">Отдавать приоритет настроенным боковым зонам</string>
+    <string name="edgego_training_collision">Эта фигура слишком похожа на уже существующий жест.</string>
+    <string name="edgego_training_fingers">Используйте то же количество пальцев, что и в первом образце.</string>
+    <string name="edgego_training_hint">Нарисуйте одну и ту же фигуру три раза. Используйте от одного до трёх пальцев на панели рисования или один палец для жеста от края.</string>
+    <string name="edgego_training_inconsistent">Этот образец отличается от предыдущего. Попробуйте нарисовать ту же фигуру ещё раз.</string>
+    <string name="edgego_training_progress">Сохранено образцов: %1$d из 3</string>
+    <string name="edgego_training_too_simple">Нарисуйте фигуру побольше с изгибом. Для двух или трёх пальцев можно использовать прямые линии.</string>
+    <string name="edgego_translate">Перевести</string>
+    <string name="edgego_ui_accent_dark_rgb_title">Акцент тёмной темы</string>
+    <string name="edgego_ui_accent_light_rgb_title">Акцент светлой темы</string>
+    <string name="edgego_ui_theme_mode_title">Тема панелей</string>
+    <string name="edgego_update">Обновить текущими настройками</string>
+    <string name="edgego_volume_slider_color_rgb_title">Цвет ползунка громкости</string>
+    <string name="edgego_volume_slider_follow_active_audio_title">Следовать за громкостью вызова и звонка</string>
+    <string name="edgego_volume_slider_style_title">Стиль ползунка громкости</string>
+    <string name="edgego_volume_slider_use_accent_color_title">Акцентный ползунок громкости</string>
+    <string name="edgego_wait">Ожидание</string>
+    <string name="edgego_wait_hint">Задержка в миллисекундах</string>
+    <string name="edgego_zone_bottom_navigation_s1_title">Низ · левый ярлык</string>
+    <string name="edgego_zone_bottom_navigation_s2_title">Низ · центральный ярлык</string>
+    <string name="edgego_zone_bottom_navigation_s3_title">Низ · правый ярлык</string>
+    <string name="edgego_zone_bottom_z1_title">Нижний край</string>
+    <string name="edgego_zone_enabled">Включить эту зону</string>
+    <string name="edgego_zone_left_z1_title">Левый край · зона 1</string>
+    <string name="edgego_zone_left_z2_title">Левый край · зона 2</string>
+    <string name="edgego_zone_off">Отключено</string>
+    <string name="edgego_zone_on">Включено</string>
+    <string name="edgego_zone_right_z1_title">Правый край · зона 1</string>
+    <string name="edgego_zone_right_z2_title">Правый край · зона 2</string>
+    <string name="edgego_zone_top_z1_title">Верхний край</string>
+    <string name="edgego_zone_vibrate">Вибрация для этой зоны</string>
+    <string name="edgego_zones">Зоны краёв</string>
+    <string-array name="edgego_action_labels">
+        <item>Нет</item>
+        <item>Назад</item>
+        <item>Домой</item>
+        <item>Недавние приложения</item>
+        <item>Предыдущее приложение</item>
+        <item>Уведомления</item>
+        <item>Быстрые настройки</item>
+        <item>Закрыть шторку уведомлений</item>
+        <item>Меню питания</item>
+        <item>Заблокировать экран</item>
+        <item>Снимок экрана</item>
+        <item>Частичный снимок экрана</item>
+        <item>Режим управления одной рукой</item>
+        <item>Голосовой помощник</item>
+        <item>Фонарик</item>
+        <item>Wi-Fi</item>
+        <item>Bluetooth</item>
+        <item>Мобильные данные</item>
+        <item>Местоположение</item>
+        <item>Автоповорот</item>
+        <item>Не беспокоить</item>
+        <item>Панель Интернета</item>
+        <item>Настройки NFC</item>
+        <item>Спец. возможности</item>
+        <item>О текущем приложении</item>
+        <item>Панель громкости</item>
+        <item>Увеличить громкость медиа</item>
+        <item>Уменьшить громкость медиа</item>
+        <item>Увеличить громкость звонка</item>
+        <item>Уменьшить громкость звонка</item>
+        <item>Увеличить громкость уведомлений</item>
+        <item>Уменьшить громкость уведомлений</item>
+        <item>Отключить / включить звук</item>
+        <item>Отключить / включить звук медиа</item>
+        <item>Отключить / включить звук звонка</item>
+        <item>Отключить / включить звук уведомлений</item>
+        <item>Отключить / включить все звуки</item>
+        <item>Ползунок громкости</item>
+        <item>Увеличить яркость</item>
+        <item>Уменьшить яркость</item>
+        <item>Ползунок яркости</item>
+        <item>Автояркость</item>
+        <item>Изменить тайм-аут экрана</item>
+        <item>Экстра-затемнение</item>
+        <item>Затемнение экрана</item>
+        <item>Воспроизведение / пауза</item>
+        <item>Следующий трек</item>
+        <item>Предыдущий трек</item>
+        <item>Остановить медиа</item>
+        <item>Перемотка медиа</item>
+        <item>Медиаконтроллер</item>
+        <item>Медиа у выреза</item>
+        <item>Поиск песни</item>
+        <item>Меню приложений</item>
+        <item>Круговое меню</item>
+        <item>Быстрые инструменты</item>
+        <item>Боковая панель</item>
+        <item>Приложения у выреза</item>
+        <item>Карусель уведомлений</item>
+        <item>Выбор пресета</item>
+        <item>Сенсорная панель</item>
+        <item>Удалённый курсор</item>
+        <item>Панель рисования</item>
+        <item>Прокрутка страницы</item>
+        <item>Прокрутить вверх</item>
+        <item>Прокрутить вниз</item>
+        <item>Копировать выделенный текст</item>
+        <item>Вставить из буфера обмена</item>
+        <item>Выделить текст в поле</item>
+        <item>Выбор текста</item>
+        <item>Нажатие сквозь панель</item>
+        <item>Таймер у выреза</item>
+        <item>Камера</item>
+        <item>Энергосбережение</item>
+        <item>Запись экрана</item>
+        <item>Разделение экрана</item>
+        <item>Закрыть панель</item>
+        <item>Приостановить EdgeGo</item>
+    </string-array>
+    <string name="edgego_app_drawer">Меню приложений</string>
+    <string name="edgego_app_launcher_disable_search_title">Скрыть поиск в меню приложений</string>
+    <string name="edgego_app_launcher_hide_labels_title">Скрыть подписи приложений</string>
+    <string name="edgego_app_launcher_keep_open_on_action_title">Оставлять меню приложений открытым после действий</string>
+    <string name="edgego_app_launcher_open_keyboard_on_show_title">Открывать клавиатуру вместе с меню приложений</string>
+    <string name="edgego_app_launcher_pass_through_outside_taps_title">Пропускать касания снаружи меню приложений</string>
+    <string name="edgego_brightness">Яркость</string>
+    <string name="edgego_clear_all">Очистить всё</string>
+    <string name="edgego_copy_set_one">Копировать набор 1</string>
+    <string name="edgego_draw_hold_hint">Удерживайте палец в конце этого рисунка, чтобы выполнить действие.</string>
+    <string name="edgego_drawing_details">Пальцев: %1$d · %2$s</string>
+    <string name="edgego_drawing_hold_off">Выполнять при отпускании</string>
+    <string name="edgego_drawing_hold_on">Требовать удержание после рисования</string>
+    <string name="edgego_edit">Изменить</string>
+    <string name="edgego_expand">Показать больше или меньше</string>
+    <string name="edgego_filter_all">Все приложения</string>
+    <string name="edgego_forward_15">Вперёд на 15 секунд</string>
+    <string name="edgego_media_controller_artwork_shading_enabled_title">Показывать затемнение обложки медиа</string>
+    <string name="edgego_media_controller_pass_through_outside_taps_title">Пропускать касания снаружи панели медиа</string>
+    <string name="edgego_minutes_value">%1$d мин</string>
+    <string name="edgego_move_ring">Переместить на кольцо</string>
+    <string name="edgego_no_apps">Нет приложений, соответствующих запросу.</string>
+    <string name="edgego_notification_carousel_pass_through_outside_taps_title">Пропускать касания снаружи панели уведомлений</string>
+    <string name="edgego_notification_carousel_show_app_filter_title">Показывать фильтры приложений в уведомлениях</string>
+    <string name="edgego_notification_carousel_show_ongoing_title">Показывать постоянные уведомления</string>
+    <string name="edgego_notification_carousel_show_scrim_title">Затемнять фон за карточками уведомлений</string>
+    <string name="edgego_preset_picker_pass_through_outside_taps_title">Пропускать касания снаружи выбора пресетов</string>
+    <string name="edgego_pull_animation_thickness_dp_title">Размер пузырька жеста</string>
+    <string name="edgego_quick_access_arc_background_opacity_title">Непрозрачность фона дуги</string>
+    <string name="edgego_quick_access_arc_degrees_title">Угол дуги кругового меню</string>
+    <string name="edgego_quick_access_blur_background_title">Размытие за круговым меню</string>
+    <string name="edgego_quick_access_drawer_enabled_title">Добавить элемент меню приложений</string>
+    <string name="edgego_quick_access_pass_through_outside_taps_title">Пропускать касания снаружи кругового меню</string>
+    <string name="edgego_quick_access_recents_enabled_title">Добавить элемент недавних приложений</string>
+    <string name="edgego_quick_access_slider_brightness_title">Добавить регулятор яркости</string>
+    <string name="edgego_quick_access_slider_volume_title">Добавить регулятор громкости</string>
+    <string name="edgego_quick_tools_pass_through_outside_taps_title">Пропускать касания снаружи быстрых инструментов</string>
+    <string name="edgego_quick_tools_show_media_controls_title">Кнопки медиа в быстрых инструментах</string>
+    <string name="edgego_recent_apps">Недавние приложения</string>
+    <string name="edgego_rewind_15">Назад на 15 секунд</string>
+    <string name="edgego_ring_one">Кольцо 1</string>
+    <string name="edgego_ring_three">Кольцо 3</string>
+    <string name="edgego_ring_two">Кольцо 2</string>
+    <string name="edgego_scroll_drag_hint">Потяните здесь для прокрутки</string>
+    <string name="edgego_scroll_up">Прокрутить вверх</string>
+    <string name="edgego_side_panel_actions_enabled_title">Показывать вкладку действий</string>
+    <string name="edgego_side_panel_clipboard_enabled_title">Показывать вкладку буфера обмена</string>
+    <string name="edgego_side_panel_notes_enabled_title">Показывать вкладку заметок</string>
+    <string name="edgego_side_panel_pass_through_outside_taps_title">Пропускать касания снаружи боковой панели</string>
+    <string name="edgego_side_panel_remember_page_title">Запоминать вкладку боковой панели</string>
+    <string name="edgego_side_panel_skip_sensitive_clips_title">Пропускать конфиденциальные фрагменты</string>
+    <string name="edgego_side_panel_tap_to_paste_title">Вставлять фрагмент по нажатию</string>
+    <string name="edgego_touch_pad_size_dp_title">Ширина сенсорной панели</string>
+    <string name="edgego_volume">Громкость</string>
+    <string name="edgego_material_you_sync_edges_title">Синхронизировать цвета краёв</string>
+    <string name="edgego_material_you_sync_wave_title">Синхронизировать цвет волны</string>
+    <string name="edgego_material_you_sync_bubble_title">Синхронизировать цвет пузырька</string>
+    <string name="edgego_material_you_sync_quick_access_background_title">Синхронизировать поверхность кругового меню</string>
+    <string name="edgego_material_you_sync_quick_tools_title">Синхронизировать акценты быстрых инструментов</string>
+    <string name="edgego_custom_pull_use_sector_colors_title">Использовать цвета секторов при вытягивании</string>
+    <string name="edgego_custom_pull_show_sector_number_title">Показывать номер сектора при вытягивании</string>
+    <string name="edgego_custom_pull_sector_1_color_rgb_title">Цвет сектора 1</string>
+    <string name="edgego_custom_pull_sector_2_color_rgb_title">Цвет сектора 2</string>
+    <string name="edgego_custom_pull_sector_3_color_rgb_title">Цвет сектора 3</string>
+    <string name="edgego_custom_pull_sector_4_color_rgb_title">Цвет сектора 4</string>
+    <string name="edgego_custom_pull_sector_5_color_rgb_title">Цвет сектора 5</string>
+    <string name="edgego_custom_pull_sector_6_color_rgb_title">Цвет сектора 6</string>
+    <string name="edgego_custom_pull_sector_7_color_rgb_title">Цвет сектора 7</string>
+</resources>

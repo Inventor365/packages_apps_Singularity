@@ -1,0 +1,4 @@
+<resources>
+    <string name="depth_wallpaper_models_title">Модели обоев глубины</string>
+    <string name="depth_wallpaper_models_required">Скачайте модели обоев глубины перед извлечением объекта.</string>
+</resources>

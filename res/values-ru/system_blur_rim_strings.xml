@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system_blur_rim_category">Стеклянная окантовка</string>
+    <string name="system_blur_rim_title">Включить стеклянную окантовку</string>
+    <string name="system_blur_rim_summary">Добавляет мягкие световые блики по краям системных поверхностей с размытием и поверхностей лаунчера</string>
+    <string name="system_blur_rim_style_title">Стиль окантовки</string>
+    <string name="system_blur_rim_color_title">Цвет окантовки</string>
+    <string name="system_blur_rim_strength_title">Общая яркость</string>
+    <string name="system_blur_rim_top_title">Яркость верхнего края</string>
+    <string name="system_blur_rim_bottom_title">Яркость нижнего края</string>
+    <string name="system_blur_rim_side_title">Яркость боковых краёв</string>
+    <string name="system_blur_rim_width_title">Ширина края</string>
+    <string name="system_blur_rim_depth_title">Глубина свечения</string>
+    <string name="system_blur_rim_glow_title">Яркость свечения</string>
+    <string name="system_blur_rim_corner_width_title">Ширина углов</string>
+    <string name="system_blur_rim_corner_width_summary" formatted="false">Меньшие значения делают углы тоньше; при 100% ширина остаётся равномерной</string>
+    <string name="system_blur_rim_corner_brightness_title">Яркость углов</string>
+    <string name="system_blur_rim_taper_title">Сужение в углах</string>
+    <string name="system_blur_rim_taper_summary">Более высокие значения концентрируют сужение в более узкой области углов</string>
+    <string name="system_blur_rim_light_angle_title">Угол освещения</string>
+    <string name="system_blur_rim_light_intensity_title">Интенсивность основного света</string>
+    <string name="system_blur_rim_opposite_intensity_title">Отражение на противоположном крае</string>
+    <string name="system_blur_rim_light_angle_range_title">Рассеивание света</string>
+    <string name="system_blur_rim_glass_edge_width_title">Глубина скоса стекла</string>
+    <string name="system_blur_rim_glass_edge_pow_title">Резкость края</string>
+    <string name="system_blur_rim_glass_edge_pow_summary">Более высокие значения смещают блик ближе к внешнему краю</string>
+
+    <!-- Предварительный просмотр системного размытия и отображение текущих значений -->
+    <string name="system_blur_preview_description">Предварительный просмотр системного размытия, оттенка и стеклянной окантовки в реальном времени</string>
+    <string name="system_blur_preview_backdrop_dark">Тёмный</string>
+    <string name="system_blur_preview_backdrop_light">Светлый</string>
+    <string name="system_blur_preview_values_button">Значения и тест</string>
+    <string name="system_blur_preview_dialog_title">Текущие параметры размытия</string>
+    <string name="system_blur_preview_copy">Копировать</string>
+    <string name="system_blur_preview_copied">Параметры размытия скопированы в буфер обмена</string>
+    <string name="system_blur_preview_reset_rim">Сбросить окантовку</string>
+    <string name="system_blur_preview_rim_reset_done">Параметры стеклянной окантовки сброшены до значений по умолчанию</string>
+    <string name="system_blur_preview_state_on">Включено</string>
+    <string name="system_blur_preview_state_off">Выключено</string>
+    <string name="system_blur_preview_default_label">По умолчанию</string>
+    <string name="system_blur_preview_disabled_label">Отключено</string>
+</resources>
