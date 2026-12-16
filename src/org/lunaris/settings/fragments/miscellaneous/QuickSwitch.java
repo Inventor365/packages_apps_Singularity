@@ -84,8 +84,7 @@ public class QuickSwitch extends SettingsPreferenceFragment
 
         pixelLauncherEnhancedPref = findPreference(KEY_PIXEL_LAUNCHER_ENHANCED);
         if (pixelLauncherEnhancedPref != null) {
-            boolean pixelShipped = SystemProperties.getInt("persist.sys.quickswitch_pixel_shipped", 0) != 0;
-            if (!pixelShipped || !isPackageInstalled(context, PLE_PACKAGE)) {
+            if (!isPackageInstalled(context, PLE_PACKAGE)) {
                 getPreferenceScreen().removePreference(pixelLauncherEnhancedPref);
                 pixelLauncherEnhancedPref = null;
             } else {
@@ -142,31 +141,15 @@ public class QuickSwitch extends SettingsPreferenceFragment
         if (pixelLauncherEnhancedPref == null) return;
         pixelLauncherEnhancedPref.setSummary(launcherValue == 1
                 ? R.string.pixel_launcher_enhanced_summary_active
-                : R.string.pixel_launcher_enhanced_summary_warning);
+                : R.string.pixel_launcher_enhanced_summary_launcher3);
     }
 
     private void handlePixelLauncherEnhancedClick() {
         Context context = getContext();
         if (context == null) return;
-        int defaultLauncher = SystemProperties.getInt(QUICKSWITCH_KEY, 0);
-        if (defaultLauncher == 1) {
-            launchPixelLauncherEnhanced(context);
-            return;
-        }
-        new android.app.AlertDialog.Builder(context)
-                .setTitle(R.string.pixel_launcher_enhanced_warning_title)
-                .setMessage(R.string.pixel_launcher_enhanced_warning_message)
-                .setPositiveButton(R.string.pixel_launcher_enhanced_switch_action, (dialog, which) -> {
-                    SystemProperties.set(QUICKSWITCH_KEY, "1");
-                    if (quickSwitchPref != null) {
-                        quickSwitchPref.setValue("1");
-                    }
-                    applyLauncherSelection(1);
-                })
-                .setNegativeButton(R.string.pixel_launcher_enhanced_open_anyway, (dialog, which) ->
-                        launchPixelLauncherEnhanced(context))
-                .show();
+        launchPixelLauncherEnhanced(context);
     }
+
 
     private static void launchPixelLauncherEnhanced(Context context) {
         android.content.Intent launchIntent =

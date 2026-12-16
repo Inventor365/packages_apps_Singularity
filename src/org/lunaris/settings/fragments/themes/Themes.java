@@ -112,12 +112,11 @@ public class Themes extends SettingsPreferenceFragment implements
         mQuickSwitch = (Preference) prefScreen.findPreference(KEY_QUICKSWITCH);
         mPixelLauncherEnhanced = (Preference) prefScreen.findPreference(KEY_PIXEL_LAUNCHER_ENHANCED);
         boolean withGoogleApps = android.os.SystemProperties.getBoolean("persist.sys.with_google_apps", false);
-        boolean pixelShipped = android.os.SystemProperties.getInt("persist.sys.quickswitch_pixel_shipped", 0) != 0;
         if (!withGoogleApps) {
             if (mQuickSwitch != null) prefScreen.removePreference(mQuickSwitch);
         }
         if (mPixelLauncherEnhanced != null) {
-            if (!withGoogleApps || !pixelShipped || !isPackageInstalled(mContext, PLE_PACKAGE)) {
+            if (!isPackageInstalled(mContext, PLE_PACKAGE)) {
                 prefScreen.removePreference(mPixelLauncherEnhanced);
                 mPixelLauncherEnhanced = null;
             } else {
@@ -244,30 +243,13 @@ public class Themes extends SettingsPreferenceFragment implements
         boolean isPixelActive = android.os.SystemProperties.getInt(QUICKSWITCH_PROP, 0) == 1;
         mPixelLauncherEnhanced.setSummary(isPixelActive
                 ? R.string.pixel_launcher_enhanced_summary_active
-                : R.string.pixel_launcher_enhanced_summary_warning);
+                : R.string.pixel_launcher_enhanced_summary_launcher3);
     }
 
     private void handlePixelLauncherEnhancedClick() {
         Context context = getContext();
         if (context == null) return;
-        boolean isPixelActive = android.os.SystemProperties.getInt(QUICKSWITCH_PROP, 0) == 1;
-        if (isPixelActive) {
-            launchPixelLauncherEnhanced(context);
-            return;
-        }
-        new android.app.AlertDialog.Builder(context)
-                .setTitle(R.string.pixel_launcher_enhanced_warning_title)
-                .setMessage(R.string.pixel_launcher_enhanced_warning_message)
-                .setPositiveButton(R.string.pixel_launcher_enhanced_switch_action, (dialog, which) -> {
-                    Intent intent = new Intent();
-                    intent.setClassName("com.android.settings", "com.android.settings.SubSettings");
-                    intent.putExtra(":settings:show_fragment",
-                            "org.lunaris.settings.fragments.miscellaneous.QuickSwitch");
-                    startActivity(intent);
-                })
-                .setNegativeButton(R.string.pixel_launcher_enhanced_open_anyway, (dialog, which) ->
-                        launchPixelLauncherEnhanced(context))
-                .show();
+        launchPixelLauncherEnhanced(context);
     }
 
     private static void launchPixelLauncherEnhanced(Context context) {
@@ -306,13 +288,13 @@ public class Themes extends SettingsPreferenceFragment implements
                     }
 
                     boolean withGoogleApps = android.os.SystemProperties.getBoolean("persist.sys.with_google_apps", false);
-                    boolean pixelShipped = android.os.SystemProperties.getInt("persist.sys.quickswitch_pixel_shipped", 0) != 0;
                     if (!withGoogleApps) {
                         keys.add(KEY_QUICKSWITCH);
                     }
-                    if (!withGoogleApps || !pixelShipped || !isPackageInstalled(context, PLE_PACKAGE)) {
+                    if (!isPackageInstalled(context, PLE_PACKAGE)) {
                         keys.add(KEY_PIXEL_LAUNCHER_ENHANCED);
                     }
+
 
                     return keys;
                 }
