@@ -68,13 +68,6 @@
                 android:targetClass="com.lunaris.optimizer.MainActivity" />
         </Preference>
 
-        <!-- Application downgrade -->
-        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
-            android:key="pm_downgrade_allowed"
-            android:title="@string/app_downgrade_title"
-            android:summary="@string/app_downgrade_summary"
-            android:defaultValue="false"/>
-
         <!-- Ignore window secure flags -->
         <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
             android:key="window_ignore_secure"
@@ -122,6 +115,49 @@
             android:title="@string/disable_flash_sms_title"
             android:summary="@string/disable_flash_sms_summary"
             android:defaultValue="false"/>
+
+    </PreferenceCategory>
+
+    <!-- Package manager controls (ROM-native CorePatch) -->
+    <PreferenceCategory
+        android:key="pm_controls_category"
+        android:title="@string/pm_controls_category_title">
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_downgrade_allowed"
+            android:title="@string/app_downgrade_title"
+            android:summary="@string/app_downgrade_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_bypass_signature_verification"
+            android:title="@string/pm_bypass_signature_verification_title"
+            android:summary="@string/pm_bypass_signature_verification_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_bypass_min_sdk"
+            android:title="@string/pm_bypass_min_sdk_title"
+            android:summary="@string/pm_bypass_min_sdk_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_allow_legacy_install"
+            android:title="@string/pm_allow_legacy_install_title"
+            android:summary="@string/pm_allow_legacy_install_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_bypass_arsc_alignment"
+            android:title="@string/pm_bypass_arsc_alignment_title"
+            android:summary="@string/pm_bypass_arsc_alignment_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="pm_disable_verification_agent"
+            android:title="@string/pm_disable_verification_agent_title"
+            android:summary="@string/pm_disable_verification_agent_summary"
+            android:defaultValue="false" />
 
     </PreferenceCategory>
 

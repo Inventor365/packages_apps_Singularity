@@ -1762,10 +1762,21 @@
     <string name="prevent_ringing_option_cycle">Переключение режимов по кругу</string>
     <string name="prevent_ringing_option_cycle_summary">Вкл. (циклическое переключение режимов)</string>
 
-    <!-- Application downgrade -->
+    <!-- Application downgrade / Package manager controls (ROM-native CorePatch) -->
     <string name="system_spoof_category_title">Системная подмена</string>
+    <string name="pm_controls_category_title">Управление менеджером пакетов</string>
     <string name="app_downgrade_title">Разрешить понижение версии приложений</string>
-    <string name="app_downgrade_summary">Это позволяет устанавливать более старые версии приложений. Обратите внимание, что это может привести к сбоям и повреждению данных.</string>
+    <string name="app_downgrade_summary">Устанавливать старые версии приложений с сохранением их данных. Старые версии могут быть несовместимы с текущими данными.</string>
+    <string name="pm_bypass_signature_verification_title">Обход проверки подписи</string>
+    <string name="pm_bypass_signature_verification_summary">Пропускать проверку подписи APK и разрешать обновления с другим ключом с сохранением данных приложения</string>
+    <string name="pm_bypass_min_sdk_title">Обход проверки минимальной версии SDK</string>
+    <string name="pm_bypass_min_sdk_summary">Устанавливать приложения, требующие более новую версию Android. Приложения могут зависеть от недоступных API.</string>
+    <string name="pm_allow_legacy_install_title">Разрешить установку устаревших приложений</string>
+    <string name="pm_allow_legacy_install_summary">Устанавливать приложения, рассчитанные на старые версии Android. Некоторые приложения могут работать некорректно.</string>
+    <string name="pm_bypass_arsc_alignment_title">Обход выравнивания resources.arsc</string>
+    <string name="pm_bypass_arsc_alignment_summary">Разрешить установку APK, у которых resources.arsc сжат или не выровнен по границе 4 байт</string>
+    <string name="pm_disable_verification_agent_title">Отключить агент проверки пакетов</string>
+    <string name="pm_disable_verification_agent_summary">Пропускать внешнюю проверку пакетов и разработчиков, включая Google Play Защиту</string>
 
     <!-- Heads-up -->
     <string name="compact_heads_up_notifications_enabled_title">Компактные уведомления</string>

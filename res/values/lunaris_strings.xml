@@ -1786,10 +1786,21 @@
     <string name="prevent_ringing_option_cycle">Cycle through modes</string>
     <string name="prevent_ringing_option_cycle_summary">On (cycle through modes)</string>
 
-    <!-- Application downgrade -->
+    <!-- Application downgrade / Package manager controls (ROM-native CorePatch) -->
     <string name="system_spoof_category_title">System Spoof</string>
-    <string name="app_downgrade_title">Allow app downgrade</string>
-    <string name="app_downgrade_summary">This allows you to downgrade applications. Note that this may lead to crashes and data corruption.</string>
+    <string name="pm_controls_category_title">Package manager controls</string>
+    <string name="app_downgrade_title">Allow application downgrade</string>
+    <string name="app_downgrade_summary">Install older versions of applications while keeping their data. Older versions may be incompatible with existing data.</string>
+    <string name="pm_bypass_signature_verification_title">Bypass signature verification</string>
+    <string name="pm_bypass_signature_verification_summary">Skip APK signature verification and allow updates signed with a different key while keeping application data</string>
+    <string name="pm_bypass_min_sdk_title">Bypass minimum SDK version check</string>
+    <string name="pm_bypass_min_sdk_summary">Install apps that require a newer Android version. Apps may still depend on unavailable APIs.</string>
+    <string name="pm_allow_legacy_install_title">Allow legacy app installation</string>
+    <string name="pm_allow_legacy_install_summary">Install apps that target older Android versions. Some apps may not work correctly.</string>
+    <string name="pm_bypass_arsc_alignment_title">Bypass resources.arsc alignment</string>
+    <string name="pm_bypass_arsc_alignment_summary">Allow installing APKs whose resources.arsc is compressed or not 4-byte aligned</string>
+    <string name="pm_disable_verification_agent_title">Disable package verification agent</string>
+    <string name="pm_disable_verification_agent_summary">Skip external package and developer verification, including Google Play Protect</string>
 
     <!-- Heads-up -->
     <string name="compact_heads_up_notifications_enabled_title">Compact heads-up</string>
