@@ -47,8 +47,6 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
         val options = when (page) {
             "appearance" -> lunarisBarAppearanceOptions
             "motion" -> lunarisBarMotionOptions + listOf(
-                LunarisBarOption(LunarisBarSettings.ALTERNATIVE_ANIMATION, default = 1, system = true),
-                LunarisBarOption(LunarisBarSettings.ALTERNATIVE_MEDIA, default = 1, system = true),
                 LunarisBarOption(LunarisBarSettings.ALTERNATIVE_FLASHLIGHT, default = 1, system = true),
             )
             "media" -> lunarisBarMediaOptions
@@ -61,6 +59,10 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
             preference.isVisible = editor.available(option)
             bindOption(preference, option.copy(default = editor.defaultValue(option)), editor.read(option)) {
                 changed(editor.set(option, it))
+            }
+            if (option.key == "media_background") {
+                preference.isEnabled = !editor.isMorph
+                if (editor.isMorph) preference.setSummary(R.string.lunaris_bar_media_background_morph)
             }
         }
         when (page) {
@@ -114,7 +116,7 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
     private fun buildMediaColors() {
         val parent = colorGroup()
         val parts = buildList {
-            if (!editor.alternative(LunarisBarSettings.ALTERNATIVE_MEDIA)) add("media")
+            if (!editor.isGlassGlow) add("media")
             if (editor.config.enabled("media_mini", true) && editor.config.enabled("media_mini_custom", false)) {
                 add("media_mini_left")
                 add("media_mini_right")
@@ -176,7 +178,8 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
     private fun buildFeatureStyle() {
         val features = listOf("charging", "unlock", "bluetooth", "hotspot", "vpn", "ringer", "call",
             "notification", "ongoing", "timer", "recording", "nowplaying", "alarm", "stopwatch",
-            "screenrecord", "flashlight", "livescore", "privacy", "screenshare")
+            "screenrecord", "flashlight", "livescore", "privacy", "screenshare",
+            "weather", "weatheralert", "calendar", "steps", "recentapps")
         val selected = requireNotNull(findPreference<ListPreference>("selected_feature"))
         selected.entries = features.map(::label).toTypedArray()
         selected.entryValues = features.toTypedArray()
@@ -188,6 +191,7 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
         val prefix = "feature_$selectedFeature"
         val alternativeFlashlight = selectedFeature == "flashlight" && editor.alternative(LunarisBarSettings.ALTERNATIVE_FLASHLIGHT)
         val hasProgress = selectedFeature in listOf("charging", "bluetooth", "notification", "ongoing", "timer")
+        val isInfo = selectedFeature in listOf("weather", "weatheralert", "calendar", "steps")
         val shapes = buildList {
             add("mini_shape")
             if (editor.config.integer("${prefix}_right_content", 0, 0, 3) == 1) add("right_shape")
@@ -197,8 +201,9 @@ class DynamicIslandSettings : LunarisBarPreferenceFragment() {
         for (shape in shapes) option(parent, LunarisBarOption("${prefix}_$shape", "choice", choices = listOf("inherit") + lunarisBarShapeNames))
         option(parent, LunarisBarOption("${prefix}_left_content", "choice", choices = listOf("app_icon", "none")))
         option(parent, LunarisBarOption("${prefix}_right_content", "choice",
-            choices = if (hasProgress) listOf("text", "app_icon", "progress", "none") else listOf("text", "app_icon", "none"),
-            values = if (hasProgress) emptyList() else listOf(0, 1, 3)))
+            choices = if (hasProgress) listOf("text", "app_icon", "progress", "none")
+                else if (isInfo) listOf("text", "none") else listOf("text", "app_icon", "none"),
+            values = if (hasProgress) emptyList() else if (isInfo) listOf(0, 3) else listOf(0, 1, 3)))
         option(parent, LunarisBarOption("${prefix}_haptics", default = 1))
         if (selectedFeature == "bluetooth") option(parent, LunarisBarOption("feature_bluetooth_show_battery", default = 1))
         val parts = buildList {

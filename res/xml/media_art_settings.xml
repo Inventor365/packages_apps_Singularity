@@ -50,6 +50,31 @@
         android:defaultValue="1"
         android:dependency="ls_media_art_enabled" />
 
+    <org.lunaris.settings.preferences.SystemSettingSwitchPreference
+        android:key="ls_media_art_music_clock"
+        android:title="@string/lockscreen_media_art_music_clock_title"
+        android:summary="@string/lockscreen_media_art_music_clock_summary"
+        android:defaultValue="false"
+        android:dependency="ls_media_art_enabled" />
+
+    <org.lunaris.settings.preferences.SystemSettingSeekBarPreference
+        android:key="ls_media_art_music_clock_offset"
+        android:title="@string/lockscreen_media_art_music_clock_offset"
+        settings:min="0"
+        android:max="96"
+        android:defaultValue="0"
+        settings:units="dp"
+        android:dependency="ls_media_art_music_clock" />
+
+    <org.lunaris.settings.preferences.SystemSettingSeekBarPreference
+        android:key="ls_media_art_music_clock_size"
+        android:title="@string/lockscreen_media_art_music_clock_size"
+        settings:min="12"
+        android:max="32"
+        android:defaultValue="18"
+        settings:units="sp"
+        android:dependency="ls_media_art_music_clock" />
+
     <org.lunaris.settings.preferences.SystemSettingSeekBarPreference
         android:key="ls_media_art_pixel_size"
         android:title="@string/lockscreen_media_art_pixel_size_title"

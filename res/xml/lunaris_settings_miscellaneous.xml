@@ -68,6 +68,13 @@
                 android:targetClass="com.lunaris.optimizer.MainActivity" />
         </Preference>
 
+        <!-- Install bypass -->
+        <Preference
+            android:key="install_bypass_settings"
+            android:title="@string/install_bypass_title"
+            android:summary="@string/install_bypass_summary"
+            android:fragment="org.lunaris.settings.fragments.miscellaneous.InstallBypassSettings" />
+
         <!-- Ignore window secure flags -->
         <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
             android:key="window_ignore_secure"
@@ -177,6 +184,30 @@
             android:defaultValue="false"
             android:fragment="org.lunaris.settings.fragments.miscellaneous.PlayStoreDetachSettings" />
 
+        <!-- Motion cues -->
+        <org.lunaris.settings.preferences.SystemSettingPrimarySwitchPreference
+            android:key="motion_cues_enabled"
+            android:title="@string/motion_cues_title"
+            android:summary="@string/motion_cues_summary"
+            android:defaultValue="false"
+            android:fragment="org.lunaris.settings.fragments.miscellaneous.MotionCuesSettings" />
+
+        <!-- Link Cleaner -->
+        <org.lunaris.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="link_cleaner_enabled"
+            android:title="@string/link_cleaner_title"
+            android:summary="@string/link_cleaner_summary"
+            android:defaultValue="true"
+            android:fragment="org.lunaris.settings.fragments.miscellaneous.LinkCleanerSettings" />
+
+        <!-- File Dock -->
+        <org.lunaris.settings.preferences.SecureSettingPrimarySwitchPreference
+            android:key="file_dock_enabled"
+            android:title="@string/file_dock_title"
+            android:summary="@string/file_dock_summary"
+            android:defaultValue="false"
+            android:fragment="org.lunaris.settings.fragments.miscellaneous.FileDockSettings" />
+
         <!-- Three fingers swipe action -->
         <ListPreference
             android:key="three_fingers_swipe"
@@ -261,6 +292,12 @@
             android:key="screen_on_memory_reclaim"
             android:title="@string/screen_on_memory_reclaim_title"
             android:summary="@string/screen_on_memory_reclaim_summary"
+            android:defaultValue="false" />
+
+        <org.lunaris.settings.preferences.GlobalSettingSwitchPreference
+            android:key="launch_freezer_enabled"
+            android:title="@string/launch_freezer_title"
+            android:summary="@string/launch_freezer_summary"
             android:defaultValue="false" />
 
         <!-- Pocket Judge -->

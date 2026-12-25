@@ -43,13 +43,19 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
     private static final String KEY_PIXEL_SIZE = "ls_media_art_pixel_size";
     private static final int FILTER_PIXELATION = 7;
 
+    private static final int FILTER_FRAMED_ALBUM = 8;
+    private static final int FILTER_FADE_BLUR = 9;
+
+    private Preference mMusicClock;
+    private Preference mMusicClockOffset;
+    private Preference mMusicClockSize;
     private ListPreference mMediaArtFilter;
     private Preference mPixelSize;
 
     private ContentObserver mMediaFilterObserver = new ContentObserver(new Handler(Looper.getMainLooper())) {
         @Override
         public void onChange(boolean selfChange) {
-            updatePixelSizeVisibility();
+            updateFilterPreferences();
         }
     };
 
@@ -63,13 +69,16 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
         final ContentResolver resolver = context.getContentResolver();
 
         mMediaArtFilter = (ListPreference) findPreference(KEY_MEDIA_ART_FILTER);
+        mMusicClock = findPreference(Settings.System.LS_MEDIA_ART_MUSIC_CLOCK);
+        mMusicClockOffset = findPreference(Settings.System.LS_MEDIA_ART_MUSIC_CLOCK_OFFSET);
+        mMusicClockSize = findPreference(Settings.System.LS_MEDIA_ART_MUSIC_CLOCK_SIZE);
         mPixelSize = findPreference(KEY_PIXEL_SIZE);
         
         if (mMediaArtFilter != null) {
             mMediaArtFilter.setOnPreferenceChangeListener(this);
         }
         
-        updatePixelSizeVisibility();
+        updateFilterPreferences();
         
         if (resolver != null) {
             resolver.registerContentObserver(
@@ -84,7 +93,7 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        updatePixelSizeVisibility();
+        updateFilterPreferences();
     }
 
     @Override
@@ -96,9 +105,7 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
         }
     }
 
-    private void updatePixelSizeVisibility() {
-        if (mPixelSize == null) return;
-        
+    private void updateFilterPreferences() {
         Context context = getContext();
         if (context == null) return;
         
@@ -106,20 +113,26 @@ public class MediaArtSettings extends SettingsPreferenceFragment implements
         int currentFilter = Settings.System.getIntForUser(
             resolver,
             Settings.System.LS_MEDIA_ART_FILTER,
-            0,
+            1,
             UserHandle.USER_CURRENT
         );
         
-        mPixelSize.setVisible(currentFilter == FILTER_PIXELATION);
+        updateFilterPreferences(currentFilter);
+    }
+
+    private void updateFilterPreferences(int filter) {
+        mPixelSize.setVisible(filter == FILTER_PIXELATION);
+        boolean supportsMusicClock = filter == FILTER_FRAMED_ALBUM || filter == FILTER_FADE_BLUR;
+        mMusicClock.setVisible(supportsMusicClock);
+        mMusicClockOffset.setVisible(supportsMusicClock);
+        mMusicClockSize.setVisible(supportsMusicClock);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mMediaArtFilter) {
             int filterValue = Integer.parseInt((String) newValue);
-            if (mPixelSize != null) {
-                mPixelSize.setVisible(filterValue == FILTER_PIXELATION);
-            }
+            updateFilterPreferences(filterValue);
             return true;
         }
         return false;
